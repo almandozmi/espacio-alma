@@ -141,6 +141,12 @@ html:has(.transfer[open]) {
   }
 }
 
+/* transfer.js sets data-agreement when the agreements link opens the dialog */
+.transfer:not([data-agreement]) .transfer__agreement-only,
+.transfer[data-agreement] .transfer__plan-only {
+  display: none;
+}
+
 .transfer__intro {
   font-size: 0.95rem;
 }
@@ -155,6 +161,11 @@ html:has(.transfer[open]) {
 
 /* transfer.js sets novalidate; until it runs the message above stands in for the form */
 .transfer__form:not([novalidate]) {
+  display: none;
+}
+
+/* Without transfer.js nothing tells which button opened the dialog, so no title rather than a wrong one; shortcut: screen readers may read both hidden titles run together, give this case its own title if someone without JavaScript reports it */
+.transfer:has(.transfer__form:not([novalidate])) .transfer__title {
   display: none;
 }
 

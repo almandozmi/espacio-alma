@@ -195,3 +195,29 @@
   letter-spacing: 0.04em;
   line-height: 1.2;
 }
+
+.agreements {
+  margin-top: 28px;
+  text-align: center;
+
+  @media (min-width: 768px) {
+    margin-top: 48px;
+  }
+
+  /* Uppercase by CSS, so screen readers don't spell the word out */
+  & strong {
+    text-transform: uppercase;
+  }
+}
+
+.agreements__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}

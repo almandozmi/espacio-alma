@@ -17,6 +17,7 @@ function doPost(e) {
     name: field("name"),
     email: field("email"),
     phone: field("phone"),
+    agreement: field("agreement"),
   };
   // Same rule as checkEmail in site/js/format.js
   if (!request.name || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(request.email)) {
@@ -45,16 +46,21 @@ function doPost(e) {
     to: NOTIFY_TO || Session.getEffectiveUser().getEmail(),
     replyTo: request.email,
     name: "Sitio Espacio Alma",
-    subject: "Nueva solicitud de transferencia: " + (request.plan || "sin plan"),
+    subject: request.agreement
+      ? "Nueva consulta de convenio: " + request.agreement
+      : "Nueva solicitud de transferencia: " + (request.plan || "sin plan"),
     body: [
-      "Alguien quiere pagar por transferencia desde el sitio.",
+      request.agreement
+        ? "Alguien quiere información de un convenio desde el sitio."
+        : "Alguien quiere pagar por transferencia desde el sitio.",
       "",
-      "Plan: " + request.plan,
+      request.agreement ? "Convenio: " + request.agreement : "Plan: " + request.plan,
       "Nombre: " + request.name,
       "Correo: " + request.email,
       "Teléfono: " + request.phone,
       "",
-      'Para enviarle los datos de transferencia, aprieta "Responder": el correo ya va dirigido a esta persona.',
+      (request.agreement ? "Para enviarle la información del convenio" : "Para enviarle los datos de transferencia") +
+        ', aprieta "Responder": el correo ya va dirigido a esta persona.',
       "Todas las solicitudes quedan en la planilla: " + spreadsheet.getUrl(),
     ].join("\n"),
   });
