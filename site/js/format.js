@@ -49,6 +49,7 @@ export function checkField(field, value) {
   const clean = value.trim();
   if (field === "name") return { message: clean ? "" : "Escribe tu nombre y apellido." };
   if (field === "email") return clean ? checkEmail(clean) : { message: "Escribe tu correo." };
+  if (field === "agreement") return { message: clean ? "" : "Escribe el nombre del convenio." };
   if (!clean) return { message: "Escribe tu teléfono." };
   // A Chilean number has 8 or 9 digits, plus 56 when written with the country code
   const digits = clean.replace(/\D/g, "").length;
