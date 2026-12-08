@@ -205,8 +205,8 @@
         <dialog id="transfer" class="transfer" aria-labelledby="transfer-title" tabindex="-1" autofocus>
           <div class="transfer__box">
             <button type="button" class="transfer__close" aria-label="Cerrar" commandfor="transfer" command="close">×</button>
-            <h1 id="transfer-title" class="transfer__title">Pago con transferencia</h1>
-            <p class="transfer__plan"></p>
+            <h1 id="transfer-title" class="transfer__title"><span class="transfer__plan-only">Pago con transferencia</span><span class="transfer__agreement-only">Convenios</span></h1>
+            <p class="transfer__plan transfer__plan-only"></p>
             <!-- Sending needs transfer.js: without it Apps Script answers with raw JSON; transfer.js removes this -->
             <div class="transfer__done">
               <p>Para enviar el formulario necesitas activar JavaScript en tu navegador.</p>
@@ -216,7 +216,7 @@
             <!-- The form posts to Apps Script, on another domain and with no session, so a CSRF token protects nothing -->
             <!-- nosemgrep: python.django.security.django-no-csrf-token.django-no-csrf-token -->
             <form class="transfer__form" action="https://script.google.com/macros/s/AKfycbyb5BJ1t9gWfDEuC8ehNtrVmK2Mwu0qpOcT61RiPQJoORtY2RmeuXIYQFNbuqDO52m5QA/exec" method="post">
-              <p class="transfer__intro">Déjanos tus datos y te enviaremos por correo la información para transferir.</p>
+              <p class="transfer__intro">Déjanos tus datos y te enviaremos por correo la información <span class="transfer__plan-only">para transferir</span><span class="transfer__agreement-only">de los convenios</span>.</p>
               <input type="hidden" name="plan">
               <div class="field">
                 <input id="transfer-name" name="name" placeholder=" " required autocomplete="name" autocapitalize="words" maxlength="120" aria-describedby="transfer-name-message">
@@ -233,6 +233,12 @@
                 <label for="transfer-phone">Teléfono</label>
                 <p id="transfer-phone-message" class="field__message" aria-live="polite"></p>
               </div>
+              <!-- Free text with no examples: only people the studio gave the name to can ask for an agreement -->
+              <div class="field transfer__agreement-only">
+                <input id="transfer-agreement" name="agreement" placeholder=" " required disabled autocomplete="off" autocorrect="off" spellcheck="false" maxlength="120" aria-describedby="transfer-agreement-message">
+                <label for="transfer-agreement">Nombre del convenio</label>
+                <p id="transfer-agreement-message" class="field__message" aria-live="polite"></p>
+              </div>
               <p class="transfer__privacy">Usamos tus datos solo para tu inscripción y el pago. Más información en los <a href="/terminos-y-condiciones" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a>.</p>
               <button type="submit" class="button transfer__submit">Enviar</button>
             </form>
@@ -240,7 +246,7 @@
         </dialog>
         <template id="transfer-done">
           <div class="transfer__done" tabindex="-1">
-            <p>Gracias por la información. En breve te contactaremos para enviarte los datos de transferencia.</p>
+            <p>Gracias por la información. En breve te contactaremos para enviarte <span class="transfer__plan-only">los datos de transferencia</span><span class="transfer__agreement-only">la información del convenio</span>.</p>
             <!-- Against scams: someone could write pretending to be the studio with another bank account -->
             <p><strong>IMPORTANTE:</strong> Los datos para transferir te llegarán solo desde <strong class="transfer__email">espacioalmapilates@gmail.com</strong>. Si recibes datos bancarios desde otra dirección, no transfieras y avísanos.</p>
             <button type="button" class="button transfer__submit">Cerrar</button>

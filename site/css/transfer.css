@@ -141,6 +141,12 @@ html:has(.transfer[open]) {
   }
 }
 
+/* transfer.js sets data-agreement when the agreements link opens the dialog */
+.transfer:not([data-agreement]) .transfer__agreement-only,
+.transfer[data-agreement] .transfer__plan-only {
+  display: none;
+}
+
 .transfer__intro {
   font-size: 0.95rem;
 }

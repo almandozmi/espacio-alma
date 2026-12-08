@@ -6,7 +6,8 @@ const hasInvokers = "commandForElement" in HTMLButtonElement.prototype;
 
 const dialog = document.querySelector("#transfer");
 const form = dialog.querySelector("form");
-const { plan, name, email, phone } = form.elements;
+const { plan, name, email, phone, agreement } = form.elements;
+const fields = [name, email, phone, agreement];
 const submit = form.querySelector('[type="submit"]');
 const error = document.createElement("p");
 error.className = "transfer__error";
@@ -20,11 +21,15 @@ let closes = 0;
 form.noValidate = true;
 dialog.querySelector(".transfer__done").remove();
 // "false", not unset: Firefox and Safari announce an empty required field as invalid before any typing
-const clearInvalid = () => [name, email, phone].forEach((input) => input.setAttribute("aria-invalid", "false"));
+const clearInvalid = () => fields.forEach((input) => input.setAttribute("aria-invalid", "false"));
 clearInvalid();
 
 // The button that opened the dialog picks the plan; shown as "4 clases al mes · $54.000"
 function choose(button) {
+  // The agreements link sends "Convenio": transfer.css swaps the texts and a disabled field is neither checked nor sent
+  const isAgreement = button.value === "Convenio";
+  dialog.toggleAttribute("data-agreement", isAgreement);
+  agreement.disabled = !isAgreement;
   plan.value = button.value;
   dialog.querySelector(".transfer__plan").textContent = button.value.replace(" (", " · ").replace(")", "");
 }
@@ -109,7 +114,7 @@ dialog.addEventListener("close", () => {
 
 name.addEventListener("blur", () => (name.value = formatName(name.value)));
 // Typing only clears or updates a message already shown; the email is checked when leaving the field
-for (const input of [name, email, phone]) {
+for (const input of fields) {
   input.addEventListener("input", () => input.getAttribute("aria-invalid") === "true" && validate(input));
 }
 email.addEventListener("blur", () => email.value.trim() && validate(email));
@@ -119,9 +124,11 @@ form.addEventListener("submit", async (event) => {
   if (sending) return;
   name.value = formatName(name.value);
   email.value = email.value.trim().toLowerCase();
-  // All three are checked so every message shows at once; focus goes to the first problem
-  const invalid = [name, email, phone].filter((input) => !validate(input));
+  agreement.value = agreement.value.trim();
+  // All fields are checked so every message shows at once; focus goes to the first problem
+  const invalid = fields.filter((input) => !input.disabled && !validate(input));
   if (invalid.length) return invalid[0].focus();
+  if (!agreement.disabled) plan.value = `Convenio: ${agreement.value}`;
 
   sending = true;
   const opened = closes;
