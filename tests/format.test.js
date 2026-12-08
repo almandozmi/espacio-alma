@@ -29,4 +29,6 @@ test("checkField", () => {
   assert.equal(checkField("phone", "+56 9 1234 5678").message, "");
   assert.equal(checkField("phone", "912345678").message, "");
   assert.equal(checkField("phone", "1234").message, "Revisa el teléfono. Ejemplo: +56 9 1234 5678");
+  assert.equal(checkField("agreement", "  ").message, "Escribe el nombre del convenio.");
+  assert.equal(checkField("agreement", "Convenio de prueba").message, "");
 });
