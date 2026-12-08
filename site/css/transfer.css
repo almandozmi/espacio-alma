@@ -164,6 +164,11 @@ html:has(.transfer[open]) {
   display: none;
 }
 
+/* Without transfer.js nothing tells which button opened the dialog, so no title rather than a wrong one; shortcut: screen readers may read both hidden titles run together, give this case its own title if someone without JavaScript reports it */
+.transfer:has(.transfer__form:not([novalidate])) .transfer__title {
+  display: none;
+}
+
 /* Only focused by script after sending, so screen readers read the thanks */
 .transfer__done:focus {
   outline: none;
