@@ -8,3 +8,8 @@ updates:
       default-days: 7
     commit-message:
       prefix: ci
+    groups:
+      # init and analyze must share a version, or the codeql job fails.
+      codeql:
+        patterns:
+          - "github/codeql-action*"
