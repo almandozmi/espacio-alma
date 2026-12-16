@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 5 122 113">
+  <defs>
+    <path id="cone" d="M22 74 C24 40 40 16 62 14 C80 12 92 24 98 36 L90 41 C84 33 76 29 70 31 C76 45 80 59 82 74 Z"/>
+    <path id="brim" d="M18 71 A7.0 7.0 0 0 1 30 66 A9.2 9.2 0 0 1 47 64 A6.0 6.0 0 0 1 58 65 A9.7 9.7 0 0 1 76 65 A7.0 7.0 0 0 1 88 70 A7.6 7.6 0 0 1 88 84 A6.3 6.3 0 0 1 77 88 A9.2 9.2 0 0 1 60 89.5 A5.4 5.4 0 0 1 50 89 A9.2 9.2 0 0 1 33 89 A8.5 8.5 0 0 1 18 84 A7.0 7.0 0 0 1 18 71 Z"/>
+    <clipPath id="brim-clip"><use href="#brim"/></clipPath>
+    <clipPath id="ball-clip"><circle cx="98" cy="40" r="10"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(36 53 77)">
+    <!-- Each part is filled and then outlined before the next covers it, so no later fill eats half of a line -->
+    <use href="#cone" fill="#d6332b" stroke="none"/>
+    <path d="M70 31 C76 45 80 59 82 74 L73 74 C73 59 72 45 70 31 Z" fill="#b0241e" stroke="none"/>
+    <use href="#cone"/>
+    <path d="M64 25 C67 27 69 29 70 31"/>
+    <use href="#brim" fill="#ffffff" stroke="none"/>
+    <path d="M8 83 Q20 78 32 82 T58 82 T86 81 T100 80 L100 98 L8 98 Z" fill="#e3e3e3" stroke="none" clip-path="url(#brim-clip)"/>
+    <use href="#brim"/>
+    <path d="M30 66 Q29.6 68.6 31.8 69.6"/>
+    <path d="M58 65 Q56.8 68.5 59.8 71"/>
+    <path d="M33 89 Q34.2 86.6 32.4 84.6"/>
+    <path d="M60 89.5 Q60.6 88 59.6 86.9"/>
+    <circle cx="98" cy="40" r="10" fill="#e3e3e3" stroke="none"/>
+    <circle cx="96" cy="38" r="8.5" fill="#ffffff" stroke="none" clip-path="url(#ball-clip)"/>
+    <circle cx="98" cy="40" r="10"/>
+  </g>
+</svg>
