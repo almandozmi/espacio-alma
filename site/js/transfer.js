@@ -121,11 +121,11 @@ phone.addEventListener("input", () => {
   phone.value = clean;
   phone.setSelectionRange(caret, caret);
 });
-// Typing only clears or updates a message already shown; the email is checked when leaving the field
+// Typing only clears or updates a message already shown; a field is checked when leaving it, unless still empty
 for (const input of fields) {
   input.addEventListener("input", () => input.getAttribute("aria-invalid") === "true" && validate(input));
+  input.addEventListener("blur", () => input.value.trim() && validate(input));
 }
-email.addEventListener("blur", () => email.value.trim() && validate(email));
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
