@@ -1,0 +1,184 @@
+/* Christmas promotion: shown by promo.js only inside its time window */
+:root {
+  --promo-height: 0px;
+  --christmas-red: #b3121f;
+  --christmas-green: #0f5c2e;
+  --christmas-green-light: #23794a;
+  /* Brighter than the strip's red, so the menu tag still reads on the black bar */
+  --christmas-red-light: #ff4d5a;
+
+  &:has(.promo:not([hidden])) {
+    --promo-height: 40px;
+  }
+}
+
+.promo {
+  overflow: hidden;
+  height: var(--promo-height);
+  background: var(--christmas-red);
+  color: var(--color-white);
+  text-shadow: none;
+}
+
+/* The track is as wide as its items, so left: -50% moves them exactly one of their two identical halves: the loop never jumps */
+.promo__track {
+  width: max-content;
+  height: 100%;
+}
+
+/* shortcut: left, not translate: Safari 27.3 on macOS freezes transform animations while scrolling (WebKit bug 336402); back to translate once fixed */
+.promo__items {
+  position: relative;
+  /* auto can't be interpolated, so without a starting 0 it would jump instead of slide */
+  left: 0;
+  display: flex;
+  height: 100%;
+  align-items: center;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: promo-slide 40s linear infinite;
+  }
+
+  & span {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-inline: 32px;
+  }
+}
+
+@keyframes promo-slide {
+  to {
+    left: -50%;
+  }
+}
+
+/* The strip sits above the bar inside the fixed header, so whatever clears the header clears it too */
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--promo-height) + env(safe-area-inset-top, 0px));
+}
+
+.plan__badge {
+  flex-basis: 100%;
+  align-self: flex-start;
+
+  /* The label's own text is clear and only holds its place; the copy in ::after is what shows, so it can pulse without moving the card */
+  & span {
+    position: relative;
+    display: inline-block;
+    padding: 8px 18px;
+    color: transparent;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+
+    &::after {
+      content: attr(data-label);
+      /* Empty alt text: screen readers already read the label itself */
+      content: attr(data-label) / "";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: inherit;
+      border-radius: 999px;
+      /* A light streak sweeps across the green label */
+      background: linear-gradient(110deg, var(--christmas-green) 40%, var(--christmas-green-light) 50%, var(--christmas-green) 60%) 0 0 / 250% 100%;
+      color: var(--color-white);
+      text-align: center;
+      box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: badge-shine 2.4s ease-in-out infinite, badge-pulse 2.4s ease-in-out infinite;
+      }
+    }
+  }
+
+  @media (min-width: 768px) {
+    flex-basis: auto;
+    align-self: center;
+    margin: -24px 0 20px;
+
+    & span {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+@keyframes badge-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* shortcut: grows 7% with inset and font-size, not scale(1.07): Safari 27.3 on macOS freezes transform animations while scrolling (WebKit bug 336402); back to scale once fixed */
+@keyframes badge-pulse {
+  50% {
+    inset: -3.5%;
+    font-size: 1.07em;
+  }
+}
+
+/* A Santa hat on the corner of each discounted card; only decoration, so a background screen readers skip */
+.plan:has(.plan__badge) {
+  position: relative;
+
+  &::after {
+    --hat-size: 72px;
+    content: "";
+    position: absolute;
+    z-index: 1;
+    /* The middle of the brim (37% across, 64% down the drawing) sits on the rounded corner, a little inside it, so the brim covers it */
+    top: calc(var(--hat-size) * -0.589 + 8px);
+    right: calc(var(--hat-size) * -0.63 + 16px);
+    width: var(--hat-size);
+    aspect-ratio: 122 / 113;
+    background: url("/images/decorations/santa-hat.svg") center / contain no-repeat;
+    pointer-events: none;
+
+    /* Cards are size containers from 768px: the hat follows the card, so it stays in proportion on narrow ones */
+    @media (min-width: 768px) {
+      --hat-size: clamp(66px, 32cqi, 102px);
+    }
+  }
+}
+
+/* The last hat reaches past the screen edge on narrow screens; clip, not hidden, so the page doesn't scroll sideways */
+#valores:has(.plan__badge) {
+  overflow-x: clip;
+}
+
+/* "Valores" in the menu gets a small tag underneath, both centered on each other */
+.site-header__nav a:has(.nav-promo) {
+  text-align: center;
+}
+
+.nav-promo {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--christmas-red-light);
+
+  /* Zero width, so the long tag can't widen "Valores" and wrap the bar; it spills out evenly on both sides */
+  @media (min-width: 768px) {
+    display: flex;
+    justify-content: center;
+    width: 0;
+    margin-inline: auto;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+}
