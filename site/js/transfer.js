@@ -128,7 +128,6 @@ form.addEventListener("submit", async (event) => {
   // All fields are checked so every message shows at once; focus goes to the first problem
   const invalid = fields.filter((input) => !input.disabled && !validate(input));
   if (invalid.length) return invalid[0].focus();
-  if (!agreement.disabled) plan.value = `Convenio: ${agreement.value}`;
 
   sending = true;
   const opened = closes;
