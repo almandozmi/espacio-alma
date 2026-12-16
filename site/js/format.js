@@ -15,8 +15,8 @@ export function formatName(name) {
     .join(" ");
 }
 
-// Same rule as apps-script/transfer-requests.gs: keep both in sync
-const VALID_EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
+// Same rule as apps-script/transfer-requests.gs; tests/transfer-requests.test.js checks they match
+const VALID_EMAIL = /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 const DOMAIN_TYPOS = {
   "gmial.com": "gmail.com",
   "gmai.com": "gmail.com",
@@ -45,13 +45,31 @@ export function checkEmail(email) {
   return { message: `¿Quisiste decir ${fix}?`, fix };
 }
 
+// Same rules as apps-script/transfer-requests.gs, which rejects a request that breaks them; "S.A." still passes LINK
+const VALID_PHONE = /^[\d\s()+-]+$/;
+const NAME_TEXT = /^[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017F '’.-]+$/;
+const AGREEMENT_TEXT = /^[\x20-\x7E\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017F¡¿°º’·]+$/;
+const LINK = /:\/\/|www\.|\.[a-z]{2,}|\d+\.\d+\.\d+\.\d+/i;
+
+export const phoneOnly = (value) => [...value].filter((char) => VALID_PHONE.test(char)).join("");
+
 export function checkField(field, value) {
-  const clean = value.trim();
-  if (field === "name") return { message: clean ? "" : "Escribe tu nombre y apellido." };
+  // Cleaned like the Apps Script cleans it, so both judge the same text
+  const clean = value.normalize("NFC").replace(/\s+/g, " ").trim();
+  if (field === "name") {
+    if (!clean) return { message: "Escribe tu nombre y apellido." };
+    if (!NAME_TEXT.test(clean)) return { message: "Escribe tu nombre solo con letras." };
+    return { message: LINK.test(clean) ? "Escribe solo tu nombre y apellido, sin enlaces." : "" };
+  }
   if (field === "email") return clean ? checkEmail(clean) : { message: "Escribe tu correo." };
-  if (field === "agreement") return { message: clean ? "" : "Escribe el nombre del convenio." };
+  if (field === "agreement") {
+    if (!clean) return { message: "Escribe el nombre del convenio." };
+    if (!AGREEMENT_TEXT.test(clean)) return { message: "Escribe el nombre del convenio con letras, números y signos comunes." };
+    return { message: LINK.test(clean) ? "Escribe solo el nombre del convenio, sin enlaces." : "" };
+  }
   if (!clean) return { message: "Escribe tu teléfono." };
   // A Chilean number has 8 or 9 digits, plus 56 when written with the country code
   const digits = clean.replace(/\D/g, "").length;
-  return { message: digits >= 8 && digits <= 12 ? "" : "Revisa el teléfono. Ejemplo: +56 9 1234 5678" };
+  const valid = VALID_PHONE.test(clean) && digits >= 8 && digits <= 12;
+  return { message: valid ? "" : "Revisa el teléfono. Ejemplo: +56 9 1234 5678" };
 }

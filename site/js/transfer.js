@@ -1,4 +1,4 @@
-import { checkField, formatName } from "./format.js";
+import { checkField, formatName, phoneOnly } from "./format.js";
 
 const doneTemplate = document.querySelector("#transfer-done");
 // Invoker commands are Baseline only since December 2025: older browsers get the same buttons through clicks
@@ -113,11 +113,19 @@ dialog.addEventListener("close", () => {
 });
 
 name.addEventListener("blur", () => (name.value = formatName(name.value)));
-// Typing only clears or updates a message already shown; the email is checked when leaving the field
+// Only what a phone number uses can be typed or pasted; the caret stays where the visitor was writing
+phone.addEventListener("input", () => {
+  const clean = phoneOnly(phone.value);
+  if (clean === phone.value) return;
+  const caret = phone.selectionStart - (phone.value.length - clean.length);
+  phone.value = clean;
+  phone.setSelectionRange(caret, caret);
+});
+// Typing only clears or updates a message already shown; a field is checked when leaving it, unless still empty
 for (const input of fields) {
   input.addEventListener("input", () => input.getAttribute("aria-invalid") === "true" && validate(input));
+  input.addEventListener("blur", () => input.value.trim() && validate(input));
 }
-email.addEventListener("blur", () => email.value.trim() && validate(email));
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -128,7 +136,6 @@ form.addEventListener("submit", async (event) => {
   // All fields are checked so every message shows at once; focus goes to the first problem
   const invalid = fields.filter((input) => !input.disabled && !validate(input));
   if (invalid.length) return invalid[0].focus();
-  if (!agreement.disabled) plan.value = `Convenio: ${agreement.value}`;
 
   sending = true;
   const opened = closes;
