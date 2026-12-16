@@ -1,15 +1,9 @@
 // Bound to the owner's sheet and deployed as a web app; site/js/transfer.js posts the transfer form here.
 
-// Empty sends the notice to the account that deployed the script
-const NOTIFY_TO = "";
-
 const HEADERS = ["Fecha", "Plan", "Nombre", "Correo", "Teléfono", "Estado"];
 
 function doPost(e) {
   const data = e.parameter;
-  // Bot trap: people never see this field, so a filled one is ignored
-  if (data.website) return reply({ ok: true });
-
   // Data comes from the internet: trim and cap it before use
   const field = (name) => String(data[name] || "").trim().slice(0, 200);
   const request = {
@@ -43,7 +37,7 @@ function doPost(e) {
   ]);
 
   MailApp.sendEmail({
-    to: NOTIFY_TO || Session.getEffectiveUser().getEmail(),
+    to: Session.getEffectiveUser().getEmail(),
     replyTo: request.email,
     name: "Sitio Espacio Alma",
     subject: request.agreement
