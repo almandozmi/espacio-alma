@@ -1,5 +1,5 @@
-// Christmas, Thursday 17 to Thursday 24 December 2026 from 00:00 to 23:59 in Chile (UTC-3 in summer)
-const start = Date.parse("2026-12-17T03:00:00Z");
+// Christmas, Wednesday 16 to Thursday 24 December 2026 from 00:00 to 23:59 in Chile (UTC-3 in summer)
+const start = Date.parse("2026-12-16T03:00:00Z");
 const end = Date.parse("2026-12-25T03:00:00Z");
 const promoPrices = {
   "4 clases al mes ($54.000)": "$52.800",
