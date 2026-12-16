@@ -25,6 +25,36 @@ function doPost(e) {
     sheet.setFrozenRows(1);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
   }
+
+  // A failed notice still saves the row, marked so the owner sees it, and the visitor isn't asked to send again
+  let status = "Pendiente";
+  try {
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(),
+      replyTo: request.email,
+      name: "Sitio Espacio Alma",
+      subject: request.agreement
+        ? "Nueva consulta de convenio: " + request.agreement
+        : "Nueva solicitud de transferencia: " + (request.plan || "sin plan"),
+      body: [
+        request.agreement
+          ? "Alguien quiere información de un convenio desde el sitio."
+          : "Alguien quiere pagar por transferencia desde el sitio.",
+        "",
+        request.agreement ? "Convenio: " + request.agreement : "Plan: " + request.plan,
+        "Nombre: " + request.name,
+        "Correo: " + request.email,
+        "Teléfono: " + request.phone,
+        "",
+        (request.agreement ? "Para enviarle la información del convenio" : "Para enviarle los datos de transferencia") +
+          ', aprieta "Responder": el correo ya va dirigido a esta persona.',
+        "Todas las solicitudes quedan en la planilla: " + spreadsheet.getUrl(),
+      ].join("\n"),
+    });
+  } catch {
+    status = "Pendiente (sin aviso)";
+  }
+
   // The leading apostrophe stores text as is: "+56 9…" stays a phone and nothing becomes a formula
   const text = (value) => "'" + value;
   sheet.appendRow([
@@ -33,31 +63,8 @@ function doPost(e) {
     text(request.name),
     text(request.email),
     text(request.phone),
-    "Pendiente",
+    status,
   ]);
-
-  MailApp.sendEmail({
-    to: Session.getEffectiveUser().getEmail(),
-    replyTo: request.email,
-    name: "Sitio Espacio Alma",
-    subject: request.agreement
-      ? "Nueva consulta de convenio: " + request.agreement
-      : "Nueva solicitud de transferencia: " + (request.plan || "sin plan"),
-    body: [
-      request.agreement
-        ? "Alguien quiere información de un convenio desde el sitio."
-        : "Alguien quiere pagar por transferencia desde el sitio.",
-      "",
-      request.agreement ? "Convenio: " + request.agreement : "Plan: " + request.plan,
-      "Nombre: " + request.name,
-      "Correo: " + request.email,
-      "Teléfono: " + request.phone,
-      "",
-      (request.agreement ? "Para enviarle la información del convenio" : "Para enviarle los datos de transferencia") +
-        ', aprieta "Responder": el correo ya va dirigido a esta persona.',
-      "Todas las solicitudes quedan en la planilla: " + spreadsheet.getUrl(),
-    ].join("\n"),
-  });
 
   return reply({ ok: true });
 }
