@@ -51,6 +51,8 @@ const NAME_TEXT = /^[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017F '’.-]+$/;
 const AGREEMENT_TEXT = /^[\x20-\x7E\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017F¡¿°º’·]+$/;
 const LINK = /:\/\/|www\.|\.[a-z]{2,}|\d+\.\d+\.\d+\.\d+/i;
 
+export const phoneOnly = (value) => [...value].filter((char) => VALID_PHONE.test(char)).join("");
+
 export function checkField(field, value) {
   // Cleaned like the Apps Script cleans it, so both judge the same text
   const clean = value.normalize("NFC").replace(/\s+/g, " ").trim();

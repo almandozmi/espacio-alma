@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkEmail, checkField, formatName } from "../site/js/format.js";
+import { checkEmail, checkField, formatName, phoneOnly } from "../site/js/format.js";
 
 test("formatName", () => {
   assert.equal(formatName("  maría   josé DE LA fuente "), "María José de la Fuente");
@@ -47,3 +47,8 @@ test("checkField", () => {
   assert.equal(checkField("agreement", "203.0.113.7:8080/pago").message, "Escribe solo el nombre del convenio, sin enlaces.");
 });
 
+test("phoneOnly", () => {
+  assert.equal(phoneOnly("+56 9 abc1234 5678"), "+56 9 1234 5678");
+  assert.equal(phoneOnly("(+56) 9 1234-5678"), "(+56) 9 1234-5678");
+  assert.equal(phoneOnly("llámame"), "");
+});
