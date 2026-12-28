@@ -21,7 +21,7 @@ function post(changes, { mailFails = false } = {}) {
     },
     Session: { getEffectiveUser: () => ({ getEmail: () => "owner@example.com" }) },
     ContentService: { createTextOutput: (text) => ({ setMimeType: () => JSON.parse(text) }), MimeType: { JSON: "json" } },
-    event: { parameter: { plan: "4 clases al mes ($54.000)", name: "Ana Pérez", email: "ana@example.com", phone: "+56 9 1234 5678", ...changes } },
+    event: { parameter: { plan: "4 clases al mes ($60.000)", name: "Ana Pérez", email: "ana@example.com", phone: "+56 9 1234 5678", ...changes } },
   };
   vm.runInNewContext(`${script}\nresult = doPost(event);`, google);
   return { ok: google.result.ok, request: rows[1], mails };
