@@ -1,8 +1,3 @@
-.subtitle--strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
 /* Phones: one card per row; wider screens: the three monthly plans on top, the two single classes centered below */
 .plans {
   display: grid;
@@ -112,15 +107,6 @@
     align-items: center;
     margin: auto 0 0;
     padding-top: 32px;
-  }
-}
-
-.plan__previous {
-  color: var(--on-surface-muted);
-  font-size: 0.9rem;
-
-  @media (min-width: 768px) {
-    font-size: 1rem;
   }
 }
 

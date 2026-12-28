@@ -24,7 +24,7 @@ dialog.querySelector(".transfer__done").remove();
 const clearInvalid = () => fields.forEach((input) => input.setAttribute("aria-invalid", "false"));
 clearInvalid();
 
-// The button that opened the dialog picks the plan; shown as "4 clases al mes · $54.000"
+// The button that opened the dialog picks the plan; shown as "4 clases al mes · $60.000"
 function choose(button) {
   // The agreements link sends "Convenio": transfer.css swaps the texts and a disabled field is neither checked nor sent
   const isAgreement = button.value === "Convenio";
